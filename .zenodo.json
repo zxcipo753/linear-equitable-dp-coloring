@@ -1,0 +1,39 @@
+{
+  "title": "Linear bounds for equitable and strongly equitable DP-coloring",
+  "version": "1.0.0",
+  "publication_date": "2026-12-09",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": [],
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "For every graph of maximum degree at most Δ, arbitrary lists of 100Δ colors suffice for equitable DP-coloring and 332Δ suffice for strongly equitable DP-coloring when Δ is positive. Together with the lower bound of 2Δ+1, these estimates determine the order of both thresholds asked about by Kierstead, Kostochka and Xiang. The strong bound improves to 200Δ when the ceiling of the order divided by the list size is at least three. For plain covers, k−1 ≥ 256Δ/27 suffices for strong equity. The proof combines an independent transversal for the color-class quota with a support-dependent switching estimate. A high-girth construction obstructs injective extension of prescribed exterior colorings through k = Δ(Δ−1)/2 + 1, and constant involutions admit injective colorings at the dense endpoint 2Δ < n.",
+  "keywords": [
+    "Correspondence coloring",
+    "Equitable coloring",
+    "Independent transversals",
+    "Lovász local lemma",
+    "05C15",
+    "05D40"
+  ],
+  "access_right": "open",
+  "license": "mit",
+  "language": "eng"
+}

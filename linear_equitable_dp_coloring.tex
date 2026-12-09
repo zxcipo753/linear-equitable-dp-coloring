@@ -1,0 +1,619 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.88in,bottom=.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Linear bounds for equitable and strongly equitable DP-coloring},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Correspondence coloring with prescribed color-class bounds}}
+\raggedbottom
+\setlength{\emergencystretch}{1.35em}
+\setlength{\parindent}{1.2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\se}{g_{\mathrm{se}}}
+\newcommand{\bs}{\smallsetminus}
+\newcommand{\cln}{\Gamma^+}
+\definecolor{ink}{HTML}{204650}
+\definecolor{wash}{HTML}{EAF2F1}
+\definecolor{amber}{HTML}{93551D}
+\definecolor{sand}{HTML}{F7EDDD}
+\title{\bfseries Linear bounds for equitable and strongly equitable DP-coloring}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}. ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+ \and Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kierstead, Kostochka and Xiang asked whether the list size needed for
+equitable or strongly equitable DP-coloring grows linearly with the maximum
+degree. We prove that \(100\Delta\) colors per list suffice for equity and
+\(332\Delta\) suffice for strong equity, for arbitrary lists and partial edge
+matchings. Their lower bound of \(2\Delta+1\) gives the order of both
+thresholds. We represent the full color classes by a matroid, fix slots of
+small support, and count reversible exchanges with a weight depending on
+the support of the displaced slot. For a common palette, independent block
+permutations give the sufficient bound \(k-1\ge256\Delta/27\). We also
+construct regular graphs on which extending every prescribed exterior
+coloring injectively over a chosen \(k\)-set requires \(k\) of quadratic order.
+\end{abstract}
+\begin{center}\small
+\emph{2020 Mathematics Subject Classification.} 05C15, 05D40.\\
+\emph{Keywords.} Correspondence coloring, equitable coloring, independent transversals, local lemma.
+\end{center}
+
+\section{Introduction}
+In correspondence coloring, an edge may forbid different color names at its
+two ends \cite{DP}. A \(k\)-cover \(H\) of a finite simple graph \(G\) consists
+of lists \(H(v)\) of \(k\) names from a common ground set and a matching
+between the two lists on each edge. Matchings may be partial or empty.
+An \(H\)-coloring selects one name at each vertex and avoids every matched
+pair. A cover is \emph{plain} if the lists are identical. The names themselves
+matter when we count the vertices of each color.
+
+Write \(n=|V(G)|>0\), \(m=\lceil n/k\rceil\), and \(r=n-(m-1)k\), so
+\(1\le r\le k\). Following Kierstead, Kostochka and Xiang \cite{KKX}, an
+\(H\)-coloring is \emph{equitable} if each color occurs at most \(m\) times.
+It is \emph{strongly equitable} if, in addition, at most \(r\) colors occur
+\(m\) times. When \(k\mid n\), we have \(r=k\) and this last condition is
+automatic. A graph is EDP or SEDP \(k\)-colorable if the respective conclusion
+holds for every \(k\)-cover. Let \(g(\Delta)\) and \(\se(\Delta)\) be the
+least \(k_0\) such that every graph of maximum degree at most \(\Delta\)
+has the respective property for every \(k\ge k_0\).
+
+Kierstead, Kostochka and Xiang proved \(\se(\Delta)\le3\Delta^2\) by extending
+a coloring over a specially chosen \(k\)-set \cite[Theorem~13]{KKX}.
+They asked whether both thresholds grow linearly with \(\Delta\).
+
+\begin{thm}\label{th:general}
+For every integer \(\Delta\ge1\),
+\[
+  2\Delta+1\le g(\Delta)\le100\Delta,\qquad
+  g(\Delta)\le\se(\Delta)\le332\Delta .
+\]
+For strong equity \(200\Delta\) suffices whenever
+\(n\ge 2k\lceil n/k\rceil/3\), in particular when \(m\ge3\).
+For \(1\le n\le k\), every \(k\)-cover admits an injective coloring if
+\(k\ge100\Delta\).
+\end{thm}
+This determines the order of both functions in \cite[Section~6, Remark~2]{KKX}.
+The lower bound is their Example~5. Orient \(K_{\Delta,\Delta}\) from left
+to right and forbid a color and its successor modulo \(2\Delta\) on every
+edge. An injection would use all colors, and the colors on the left would
+contain all their successors. No nonempty proper subset of a cycle has
+this property.
+
+Remark~3 asks for an injection at \(k=n\) whenever \(2\Delta(G)<n\).
+Our general bound reaches \(\Delta(G)\le n/100\). Remark~4 asks whether every
+failure of strong equity at a given \(k\) has a plain witness. The general
+dense endpoint and the implication for all \(k\) remain open.
+
+\begin{thm}\label{th:plain}
+Every plain \(k\)-cover of a graph of maximum degree at most \(\Delta\ge1\)
+admits a strongly equitable coloring when
+\(k\ge\lceil1+256\Delta/27\rceil\). Thus \(10\Delta\) suffices for
+\(\Delta\ge2\). For \(\Delta=1\), all \(k\ge3\) suffice, even for arbitrary covers.
+\end{thm}
+
+\begin{thm}\label{th:barrier}
+\leavevmode
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item[(a)] Let \(G\) be \(C_4\)-free and \(\Delta\)-regular, with
+\(|V(G)|\ge2k\). If some integer \(1\le b\le k\) satisfies
+\[
+ k<b(\Delta-b+1)-\binom b2 ,
+\]
+then for every \(k\)-set \(X\) there are a plain \(k\)-cover \(H\) of \(G\) and
+a balanced coloring of \(G-X\) respecting that cover which has no
+\(H\)-coloring extension injective on \(X\). This applies, in particular, to
+\(b=\lfloor\Delta/2\rfloor\) for every prime degree \(\Delta\ge2\).
+For every \(\Delta\ge2\) there is also a single finite \(\Delta\)-regular
+graph with this obstruction for all \(1\le k\le\binom{\Delta}{2}+1\).
+\item[(b)] Every graph on \(n\ge1\) vertices with \(2\Delta(G)<n\) has an
+injective coloring for every plain \(n\)-cover whose edge matchings are all
+contained in the same involution of the palette.
+\end{enumerate}
+\end{thm}
+
+Why choose a distribution on a prepared board? Give one of \(k\) rows the
+\(k-1\) common names and a private name, and give the other rows the common
+names and one further name. A uniform list injection uses the private name
+with probability \(k!/[k!+(k-1)(k-1)!]=k/(2k-1)\). Even disjoint cells can
+defeat the usual conditioning rule. On the lists \(\{0,1\},\{0,2\}\),
+excluding \(2\) on the second row raises the probability of \(1\) on the first
+from \(2/3\) to \(1\). Nor does a blocked target locate an edge into the
+target class. If \(y,z\) wear \(0,2\) and \(yz\) forbids \((1,2)\), the only
+vertex wearing \(1\) can be isolated. Finally, Theorem~\ref{th:barrier}(a)
+puts a quadratic lower bound on an extension argument that must accept every
+exterior coloring. We therefore fix entries according to the number of
+other rows that lose them. The remaining assignments admit exchanges that
+control conflicts under conditioning.
+
+\section{Slots and independent representatives}\label{sec:slots}
+We may assume \(n\ge k\). For \(0<n<k\) add isolated vertices with arbitrary
+\(k\)-lists to reach \(k\) vertices, then restrict the resulting injection.
+The empty graph is immediate. If \(\Delta=0\), partition into successive
+blocks of \(k\) rows and a final block of size \(r\), counting the last
+block as full when \(r=k\). In each block choose distinct representatives
+greedily. Only names used in the final block can occur \(m\) times.
+
+Give each true color \(c\) one global group of \(m\) distinguishable slots.
+The row of \(v\) initially contains every slot of each name in \(H(v)\). Put
+\[
+ N=mk,\qquad s=N-n=k-r,\qquad d=m\Delta .
+\]
+Each row starts with \(N\) entries. Two cells in neighboring rows conflict
+if their names are matched on that edge. Each cell conflicts with at most
+\(d\) other cells. Also, all previously fixed neighbors together forbid at
+most \(d\) cells in a specified row, however many times a forbidden name
+occurs among those constraints.
+
+For a slot set \(U\), let \(F(U)\) count the complete groups in \(U\).
+Call \(U\) independent when \(F(U)\le r\). Thus an injection of the rows
+with independent image enforces precisely the two size conditions.
+
+\begin{lem}\label{lem:quota}
+These independent sets form a matroid with rank
+\[
+ \rho(U)=|U|-\max\{0,F(U)-r\}\ \ge\ \min\{n,|U|-s\}.
+ \tag{1}\label{eq:rank}
+\]
+For independent \(P\) of size less than \(n\), at most \(s\) unused slots
+are loops in the contraction by \(P\). Adjoining these loops to any
+superset of \(P\) leaves its rank unchanged.
+\end{lem}
+\begin{proof}
+An independent subset must omit a slot from every excess complete group,
+and one deletion from each suffices. This proves the rank formula as a
+maximum over independent subsets. The independence rule is hereditary.
+If an independent \(I\) admits no addition from \(J\bs I\), then either
+\(J\subseteq I\), or \(F(I)=r\) and every such addition completes a different
+group. In the latter case the formula gives \(\rho(I\cup J)=|I|\).
+An independent \(J\) larger than \(I\) is impossible in either case.
+This is the augmentation axiom. Equivalently one may split an independent
+set into at most \(m-1\) slots per color and a further set of at most \(r\)
+slots, one from each complete group. If \(|U|\le N\), at most \(k\) groups
+are complete. For larger \(U\), apply this estimate to an \(N\)-subset.
+
+An unused slot is a loop precisely when its addition to \(P\) is dependent.
+For \(m\ge2\), this requires \(r\) complete groups and all other slots of
+its group already in \(P\). There are at most
+\((n-rm)/(m-1)=s\) such groups. Each loop still absent from a superset of
+\(P\) completes a new group there, while at least \(r\) groups are already
+complete. Formula~\eqref{eq:rank} proves the closure assertion. When
+\(m=1\), our reduction gives \(n=k=r\), so there are no loops for \(|P|<n\).
+In particular, after releasing one row of a full injection at most \(s\)
+free slots can be forbidden by the quota.
+\end{proof}
+
+We record the transversal criterion of Rado \cite{Rado} with its proof.
+For sets \(B(v)\) of unused slots, put \(B(S)=\bigcup_{v\in S} B(v)\).
+An independent extension by distinct representatives exists exactly when
+\[
+                 \rho(P\cup B(S))\ \ge\ |P|+|S| \qquad\text{for every }S .
+ \tag{2}\label{eq:rado}
+\]
+Indeed, after contracting \(P\), independence means independence together
+with \(P\). Augmentation with \(P\) included on both sides gives the
+matroid axiom in the contraction and its rank is
+\(\rho(P\cup U)-|P|\), by extending \(P\) maximally there.
+It suffices to prove the criterion with \(P=\varnothing\).
+Necessity is immediate. Induct on the number of rows, the zero- and
+one-row cases being immediate. If a nonempty proper family \(S\) is tight,
+choose its independent representatives \(I\) by induction. They span
+\(B(S)\). Indeed, a maximal independent extension of \(I\) in \(I\cup W\) is still
+maximal in \(B(S)\cup W\), since no element of \(B(S)\bs I\) can augment
+\(I\). Thus \(\rho(I\cup W)=\rho(B(S)\cup W)\), and the inequalities for
+\(S\cup S'\) give the criterion for the remaining rows after contracting
+\(I\). If there is no tight proper family, choose a nonloop for one row and
+contract it. Each remaining nonempty family had one unit of slack and
+contraction costs at most one rank unit. Induction finishes the proof.
+For unrestricted injections this is Hall's criterion, with rank \(|U|\).
+
+\section{Preparing the board}\label{sec:prepare}
+Throughout the argument take \(1\le d\le n/100\), a condition verified for
+each application below. Suppose fixing a column deletes a cell in fewer
+than \(A\) other rows. If an exceptional row loses more than \(\eta T\)
+columns, where \(0<\eta<1\), fewer than \(A/\eta\) surviving rows are exceptional.
+Reserving \(d\) rows calls for \(T+A/\eta\le n-d\) before integer rounding.
+A common gain \(J\le\min\{A,(1-\eta)T\}\) therefore satisfies
+\(J\le\eta(1-\eta)(n-d)\le(n-d)/4\). The equal split attains this bound.
+We take \(\eta=1/2\) and set
+\[
+ A=\frac{n-d}{4},\qquad T=\lceil 2A\rceil,\qquad L=A-d=\frac{n-5d}{4}>0 .
+ \tag{3}\label{eq:parameters}
+\]
+A fixed entry removes its row, its slot, and every cell conflicting with it.
+On the remaining \emph{raw board} retain unused slots even when they are
+loops for the fixed set \(P\). The support \(\sigma(c)\) of a slot \(c\)
+is its number of remaining rows. As long as \(|P|<T\), fix any nonloop slot
+of positive support \(<A+1\) in any one of its rows. Its column costs
+\emph{fewer than \(A\) cells on other rows}. Figure~\ref{fig:column} shows the two kinds of loss.
+
+After \(t\) such steps, with \(h=n-t\), the residual lists satisfy
+\[
+ |B(v)|\ge N-t-d,\qquad \sum_v |B(v)|\ge hN-t(A+d).
+ \tag{4}\label{eq:loss}
+\]
+For the second bound count losses only on rows surviving all \(t\) steps.
+At each step charge column deletions first and then conflict deletions.
+There are at most \(d\) of the latter even on the whole board.
+The fixed entries are independent, distinct and mutually conflict-free.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.47cm,y=.36cm]
+ \fill[wash] (0,2) rectangle (6,3);
+ \fill[sand] (2,0) rectangle (3,5);
+ \foreach \i in {0,...,6} \draw[ink!30] (\i,0)--(\i,5);
+ \foreach \i in {0,...,5} \draw[ink!30] (0,\i)--(6,\i);
+ \foreach \x/\y in {.5/.5,1.5/1.5,.5/2.5,1.5/3.5,1.5/4.5,3.5/1.5,
+            3.5/2.5,3.5/4.5,4.5/.5,4.5/2.5,4.5/3.5,5.5/1.5,5.5/2.5,5.5/4.5}
+   \fill[ink] (\x,\y) circle[radius=1.35pt];
+ \foreach \y in {.5,2.5,4.5} \fill[amber] (2.5,\y) circle[radius=1.8pt];
+ \draw[amber,thick] (2.5,2.5) circle[radius=3.5pt];
+ \draw[ink,thick] (4.35,3.30)--(4.65,3.70) (4.35,3.70)--(4.65,3.30);
+ \node[above,text=amber] at (2.5,5) {\(c\)};
+ \node[left,text=ink] at (0,2.5) {\(u\)};
+\end{scope}
+\node[anchor=west,text=amber] at (3.40,1.52) {\(\sigma(c)-1\) other cells in the chosen column};
+\node[anchor=west,text=ink] at (3.40,.93) {at most \(d\) additional cells forbidden by edges};
+\node[anchor=west] at (3.40,.34) {the selected row is removed from both counts};
+\end{tikzpicture}
+\caption{Losses after fixing the circled cell \((u,c)\). Dots are available
+cells on a portion of the board. The cross marks an edge conflict outside
+the chosen column. Only losses on surviving rows enter~\eqref{eq:loss}.}
+\label{fig:column}
+\end{figure}
+
+\paragraph{Case H.} Suppose \(t<T\). Every positive-support nonloop has
+support at least \(A+1>d\). Also \(t<2A\), so \(h>n-2A\ge A+d\).
+For \(0<|S|\le h-d\), one row supplies at least \(h+s-d\ge |S|+s\)
+slots. Adjoin \(P\) and use~\eqref{eq:rank} to obtain~\eqref{eq:rado}.
+For \(|S|>h-d\) fewer than \(d\) rows lie outside \(S\), so \(S\) meets
+each positive-support nonloop column. By~\eqref{eq:loss} some row has at
+least \(N-t\) slots. All of them lie in \(B(S)\) or are loops. Adding the
+loops to \(P\cup B(S)\) gives at least \(N\) slots without raising the rank.
+Thus \(\rho(P\cup B(S))\ge n\). This includes \(t=0\), and the empty
+family satisfies~\eqref{eq:rado} by independence of \(P\).
+
+\paragraph{Case U.} Suppose \(t=T\). On each surviving row let \(z_v\)
+count its actual column deletions in these steps, so \(\sum_v z_v<TA\).
+Fix the \(b\) rows with \(z_v>T/2\), in any order. For \(b>0\) we have
+\(b<2A\), and in all cases \(b\le\lfloor 2A\rfloor\). Since \(4A=n-d\)
+is integral, the final number of rows satisfies
+\[
+ h=n-T-b\ \ge\ n-\lceil2A\rceil-\lfloor2A\rfloor=d\ge1 .
+\]
+Before the \((j+1)\)st exceptional row is fixed, \(0\le j<b\), its number
+of unused nonloop choices is at least \(N-T-j-d-s=h+b-j-d\ge1\).
+On every final row all fixed neighbors together cost at most \(d\) cells,
+the rare columns cost at most \(\lfloor T/2\rfloor\), and the other \(b\)
+columns cost at most \(b\). Hence
+\[
+ |B(v)|\ \ge\ N-\lfloor T/2\rfloor-b-d
+ \ \ge\ h+s+L . \tag{5}\label{eq:surplus}
+\]
+One row together with \(P\) now gives rank at least \(n\), proving
+\eqref{eq:rado} for every nonempty family. In either case the residual
+independent injections extending \(P\) form a nonempty finite set \(\Omega\).
+Conflicts between two residual rows will be imposed next.
+
+\section{Switches and conditional avoidance}\label{sec:switch}
+Give \(\Omega\) the uniform distribution. Fix a row \(u\) holding \(a\).
+It may move to a free slot, or exchange with the holder of an occupied
+slot if that holder accepts \(a\). Count the identity as one choice.
+After excluding the quota-forbidden free slots, let \(D\) be the destination
+set in \(B(u)\) before the acceptance test, with \(f\) free members.
+All occupied slots in \(B(u)\) stay in \(D\). At most \(s\) free slots
+were excluded, by Lemma~\ref{lem:quota} applied after releasing \(u\).
+Of the \(h\) occupied slots, \(h-|D|+f\) are outside \(D\).
+Adding the \(f\) direct moves to the accepting holders in \(D\) gives at least
+\[
+                \sigma(a)+|D|-h \quad\hbox{choices}. \tag{6}\label{eq:moves}
+\]
+In Case H this is at least \(\sigma(a)-d\), and the held slot is a
+positive-support nonloop for \(P\). In Case U it is at least
+\(\sigma(a)+L\) by~\eqref{eq:surplus}. Thus the count on either board is at
+least \(\ell_a+1\), where
+\[
+                \ell_a=\max\{L,\sigma(a)-d-1\}. \tag{7}\label{eq:ell}
+\]
+In particular reserving another row costs at most one choice. If one also
+insists on a nonidentity move, the two exclusions can cost two. Keeping the
+identity gives an extra destination even under conditioning.
+
+An \emph{atom} specifies two cells \((u,a),(v,b)\) with \(a\ne b\) that
+conflict across an edge. Use each edge once. Join distinct atoms sharing
+a row or a slot. For an atom \(E\), condition on the avoidance of any
+family of its nonneighbors. Denote the surviving states by \(\Omega_0\).
+Starting at \(E\) in \(\Omega_0\), switch \(u\) while reserving \(v\),
+then switch \(v\) with all destinations allowed. At least
+\(\ell_a(\ell_b+1)\) ordered choices are available. The new cells at the
+first step use row \(u\) or slot \(a\), and at the second use row \(v\) or
+slot \(b\). Both intermediate and final states therefore belong to
+\(\Omega_0\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\titletext/\cu/\cv/\cw/\cf in
+ {0/Before/$a$/$b$/$c$/$x$,4.05/First switch/$x$/$b$/$c$/$a$,8.10/Second switch/$x$/$c$/$b$/$a$}{
+ \begin{scope}[xshift=\x cm]
+ \node[font=\small\bfseries,text=ink] at (1.30,1.14) {\titletext};
+ \fill[wash,rounded corners=2pt] (-.20,-.22) rectangle (2.80,.70);
+ \foreach \i/\rr/\ss in {0/$u$/\cu,1/$v$/\cv,2/$w$/\cw}{
+  \node[text=ink] at (.29+\i,.48) {\rr};
+  \node at (.29+\i,.05) {\ss};
+ }
+ \node[text=amber] at (1.30,-.57) {free slot \cf};
+ \end{scope}}
+\draw[->,thick,amber] (2.91,.24)--(3.72,.24);
+\draw[->,thick,amber] (6.96,.24)--(7.77,.24);
+\end{tikzpicture}
+\caption{A direct move followed by an occupied exchange. In the final
+state the holder of \(b\) identifies the partner of \(v\). Undoing that
+exchange leaves \(a\) free, so the first move also reverses uniquely.}
+\label{fig:switch}
+\end{figure}
+
+To decode the output, restore \(v\) to \(b\), exchanging with its unique
+holder if occupied. Then restore \(u\) to \(a\) in the same way. A row
+already holding its old slot records an identity. Each restoration
+recovers the corresponding previous state, whether its old slot had
+become free or occupied. This also covers a second move to \(a\), or
+an exchange involving \(u\) in the second step. The destinations are
+read from the recovered states. Thus, for a fixed atom, the output
+determines the starting state and both choices (Figure~\ref{fig:switch}).
+We may use either order of the two rows. For \(|\Omega_0|>0\) we obtain
+\[
+ \Pr(E\mid\Omega_0)\ \le\ p_E:=
+ \min\left\{\frac{1}{\ell_a(\ell_b+1)},\
+             \frac{1}{\ell_b(\ell_a+1)}\right\}. \tag{8}\label{eq:conditional}
+\]
+If there are no residual atoms, every state already gives a coloring.
+The conditioning argument is related to the use of switches in
+conflict-free perfect matchings by Coulson and Perarnau \cite{CP}.
+
+\begin{lem}[Conditional cluster expansion]\label{lem:ce}
+Let a finite family of events be the vertices of a graph, with closed
+neighborhoods \(\cln(i)\). Suppose conditioning on avoidance of any subset
+outside \(\cln(i)\), whenever the denominator is positive, bounds the
+probability of event \(i\) by \(p_i\). For positive weights \(w_i\) let
+\(Z(S)\) be the sum of \(\prod_{i\in I}w_i\) over independent \(I\subseteq S\),
+including the empty set. If \(p_i Z(\cln(i))\le w_i\) for all \(i\), then
+all events can be avoided simultaneously.
+\end{lem}
+\begin{proof}
+We give the induction of Harvey and Vondr\'ak \cite[Lemma~5]{HV} for the
+cluster-expansion criterion of Bissacot et al.\ \cite{BFPS}.
+Let \(Q(S)\) be the probability of avoiding \(S\), and take complements in
+the whole event family. For \(i\in S\) put \(U=S\bs\{i\}\), \(D=S\bs\cln(i)\),
+\(C=S^c\). Then \(Q(S)\ge Q(U)-p_iQ(D)\) by the conditioning hypothesis
+(the inequality also holds if \(Q(D)=0\)). We prove by induction that
+\[
+           Q(S)/Q(U)\ \ge\ Z(C)/Z(C\cup\{i\})>0 .
+\]
+Start with \(Q(\varnothing)=1\). Telescoping the induction inequalities
+from \(D\) to \(U\) bounds \(Q(D)/Q(U)\) by
+\(Z(C\cup\cln(i))/Z(C\cup\{i\})\), also when \(D=U\).
+Separating independent sets according to membership of \(i\) gives
+\[
+ Z(C\cup\{i\})-Z(C)
+ =w_i Z(C\bs\cln(i))
+ \ \ge\ p_i Z(C\cup\cln(i)).
+\]
+Indeed an independent set of the union splits over the disjoint pieces
+\(C\bs\cln(i)\) and \(\cln(i)\). Substitution gives the induction
+inequality and positivity of every \(Q(S)\).
+\end{proof}
+
+\section{The four clique sums}\label{sec:loads}
+Each closed neighborhood is covered by the two row cliques and two slot
+cliques of its atom. If a clique \(K\) has total weight \(w(K)\), the
+independent-set polynomial of their union is at most the product of the
+four factors \(1+w(K)\). Assign each member of an independent set to the
+first covering clique containing it. At most one member is assigned to
+each clique, and the four choices recover the set.
+
+The raw numbers of atoms through a row and a slot \(a\) are at most \(Nd\)
+and \(\sigma(a)d\le hd\), respectively. A frequently occurring slot offers
+more switches in~\eqref{eq:conditional}. In fact
+\[
+ \frac{\sigma(a)}{\ell_a}\le\frac{A+1}{L} ,
+\]
+since \(\sigma(a)\le\ell_a+d+1\) and \(L+d=A\). Using the order that
+switches the specified slot first gives the following bounds on the
+sums of \(p_E\) through a single row and slot, respectively.
+\[
+ U_R=\frac{Nd}{L^2},\qquad
+ \sum_{E\ni a}p_E\le\frac{(A+1)d}{L(L+1)}
+                   \le U_S=\frac{Ad}{L^2}. \tag{9}\label{eq:loads}
+\]
+The last inequality uses \(A\ge L\). The bound through a row follows from
+\(p_E\le 1/L^2\).
+
+Set \(w_E=c p_E\), with \(c=7/2\). It suffices that
+\((1+cU_R)^2(1+cU_S)^2\le c\). For \(R=N/n\) and \(x=n/d\), the loads are
+\[
+       U_R=\frac{16Rx}{(x-5)^2},\qquad U_S=\frac{4(x-1)}{(x-5)^2}.
+       \tag{10}\label{eq:scale}
+\]
+Both decrease for \(x>5\), as seen by writing \(x=(x-5)+5\) and \(x-1=(x-5)+4\).
+Also \(x=k/(R\Delta)\). The table gives rational bounds at the largest
+admissible \(R\) and smallest \(x\). Its last column is a strict lower
+bound for \(c-(1+cU_R)^2(1+cU_S)^2\), by direct multiplication.
+\[
+\begin{array}{@{}c c c c c c@{}}
+\toprule
+ k/\Delta\ \text{at least} & R\ \text{at most} & x\ \text{at least}
+     & U_R\ \text{at most} & U_S\ \text{at most} & \text{margin}\\
+\midrule
+100&1&100&64/361&396/9025&5/1000\\
+200&3/2&400/3&1152/5929&4764/148225&6/1000\\
+332&2&166&5312/25921&660/25921&2/1000\\
+\bottomrule
+\end{array}
+\]
+In particular \(d\le n/100\) as required. For \(n\ge k\), \(N<2n\)
+since \(N-n<k\le n\). For \(m\ge3\), \(R<m/(m-1)\le3/2\).
+When \(m=2\) and \(n=k+r\), the middle row also applies for \(3r\ge k\).
+Lemma~\ref{lem:ce} now avoids every residual conflict. Restoring the
+fixed entries and forgetting slot labels gives strong equity.
+
+For ordinary equity pad with \(N-n\) isolates, each with any \(k\)-list,
+and use the new order \(N\) throughout. The cap \(m\) is the same, \(R=1\),
+and the quota is automatic. One can take the free matroid and use Hall's
+criterion throughout, since \(s=0\). Restriction preserves the cap.
+With \(n\le k\) the cap is one. This proves Theorem~\ref{th:general}.
+
+\section{Permutations of a common palette}\label{sec:plain}
+For Theorem~\ref{th:plain}, partition into blocks of \(k\) vertices, padding
+the last block with isolated rows if necessary. In each block independently
+choose a uniform permutation of the common palette. An injection within
+each block ensures strong equity after the dummy rows are removed. Use
+one slot per color \emph{per block}. Every genuine edge, including an edge
+between two blocks, contributes atoms. Omit incompatible specifications.
+
+An internal atom has probability \(p=1/[k(k-1)]\), a cross-block atom
+probability \(p=1/k^2\). The same bounds hold on conditioning away any
+family disjoint from its rows and block-specific slots. For an internal
+atom swap its first row with any of the \(k-1\) rows other than its second
+row, then swap the second row with any of the \(k\) rows. These counts
+include identities. Across blocks there are \(k^2\) ordered choices.
+Restoring the two slots in reverse recovers both choices, and all new
+cells use one of the specified rows or block-slots. This proves the
+conditional bounds for arbitrary mixtures of the two kinds of atom.
+
+Every row and every block-slot has \(k\) cells, each with at most \(\Delta\)
+partners. Thus the sum of \(p\) in each of the four cliques is at most
+\(\Delta/(k-1)\). Give an atom weight \(256p/81\). Under the stated
+hypothesis each clique has weight at most \(1/3\), and
+\((1+1/3)^4=256/81\). Lemma~\ref{lem:ce} applies, including equality.
+The coefficient comes from the maximum \(27/256\) of \(z/(1+z)^4\),
+attained at \(z=1/3\). Since \(14\Delta\ge27\) for \(\Delta\ge2\),
+\(10\Delta\) suffices. At \(\Delta=1\) the displayed ceiling is \(11\).
+
+Here is a direct proof for \(k\ge3\) at degree one, also a consequence of
+\cite[Theorem~13]{KKX}. For \(n<k\) pad to \(k\). If the graph has an edge
+\(uv\), choose a \(k\)-set \(X\) containing it. When \(m=1\) the exterior
+is empty. Otherwise color it by induction on \(m\). To extend injectively on \(X\),
+reserve \(u,v\) and a third vertex \(w\). Color the first \(k-3\) vertices
+greedily, avoiding used names on \(X\) and the at most one neighbor constraint.
+After these deletions \(u,v\) each have at least three names and \(w\) has
+at least two. Choose a name \(t\) for \(w\). Two lists of size at least two
+on \(uv\) fail to admit distinct compatible names only if both are the
+same two-element set and the edge matches its elements crosswise. Each
+name at \(u\) can rule out only itself and its mate at \(v\).
+Failure after deleting \(t\) would therefore require identical original
+triples at \(u,v\), with their other two elements matched crosswise.
+This cannot happen for two different choices of \(t\), since the two
+required transpositions would share an element. An injective extension
+thus exists. Adding a full block of distinct names raises the cap by one
+and only formerly full classes can reach it. An empty exterior yields
+an injection directly. Edgeless graphs were handled in Section~\ref{sec:slots}.
+
+\section{Extending an exterior coloring}\label{sec:barrier}
+Fix a \(k\)-set \(X\). Write the exterior degrees of its vertices in
+increasing order \(e_1\le\cdots\le e_k\). If \(e_j\ge j\) for some \(j\),
+at least \(k-j+1\) vertices have \(j\) distinct exterior neighbors.
+Give \(G-X\) a cyclically repeated sequence of the \(k\) names, in any
+vertex order. Its class sizes differ by at most one. At each of those
+\(k-j+1\) vertices use \(j\) distinct crossing edges to forbid the same
+\(j\) target names, each paired with the name at the other endpoint.
+Every crossing edge has just one endpoint in \(X\), so these prescriptions
+are consistent even at shared exterior neighbors. All other matchings
+are empty. The \(k-j+1\) rows have only \(k-j\) names between them.
+This constructs the required plain cover and obstruction. The cover and
+exterior assignment are allowed to depend on \(X\).
+
+In a \(C_4\)-free graph any two distinct vertices have at most one common
+neighbor. If \(e_b<b\), the first \(b\) vertices each have at least
+\(\Delta-b+1\) neighbors in \(X\). The first two terms of
+inclusion--exclusion put at least \(b(\Delta-b+1)-\binom b2\) vertices in
+their union. This proves the first assertion of Theorem~\ref{th:barrier}(a).
+For a prime \(q\), take the \(q^2\) points of \(\mathbb F_q^2\) and the
+\(q^2\) nonvertical lines \(y=ux+v\), with incidence as adjacency. A line
+contains one point for each abscissa, and a point lies on one line of each
+slope. Two distinct points determine at most one such line by subtraction
+in the field. The graph is \(q\)-regular and \(C_4\)-free, of order
+\(2q^2\ge2k\) in the asserted range. At \(b=\lfloor\Delta/2\rfloor\)
+the expression is \(\Delta^2/8+O(\Delta)\). Taking \(b=\lceil\Delta/3\rceil\)
+instead gives \(\Delta^2/6+O(\Delta)\).
+
+\paragraph{High girth.} A forest on \(X\) allows one to use \emph{all} the degree inequalities.
+If \(e_i<i\) for every \(i\), then \(k>\Delta\), since \(e_1=0\).
+Let \(D\) be the first \(\Delta\) vertices. Their internal degrees sum to at
+least \(\Delta+(\Delta-1)+\cdots+1\). In a forest on \(k\) vertices this
+sum is at most \((k-1)+(\Delta-1)\), as only the edges internal to \(D\)
+are counted twice. Hence \(k\ge\binom{\Delta}{2}+2\).
+
+For completeness there is a finite regular graph in which every \(X\) of
+the desired size induces a forest. Put \(g=\binom{\Delta}{2}+1\). Take all
+words of length at most \(g\) on \(\Delta\) letters with consecutive letters
+distinct, including the empty word. For each letter \(i\), pair every
+word \(w\) of length \(<g\) not starting with \(i\) with \(iw\), and fix
+all unpaired words. These permutations are involutions. Any nonempty
+reduced product of at most \(g\) of them moves the empty word, since at each
+step the acting letter is prepended. They are distinct nonidentity
+generators. The undirected Cayley graph of the finite group they generate
+is simple and \(\Delta\)-regular. A cycle of length at most \(g\) would give
+a reduced product fixing the empty word. Thus its girth exceeds \(g\).
+Taking disjoint copies if necessary supplies at least \(2g\) vertices.
+The preceding argument now applies at every \(k\le g\).
+
+\paragraph{Constant involutions.} For Theorem~\ref{th:barrier}(b), the complement has minimum degree at least
+\(\lfloor n/2\rfloor\) and contains a matching of this size. For even
+\(n\ge4\) this follows by taking alternate edges of a Hamilton cycle in
+Dirac's theorem \cite{Dirac}. For odd \(n\ge3\) add one universal vertex,
+apply the even case, and remove its matching edge. Orders one and two are
+immediate. There is also a direct matching proof. If two vertices \(u,v\)
+are left unmatched by a maximum matching of size \(t\), they have no
+unmatched neighbors. Each matched edge contributes at most two to
+\(d(u)+d(v)\), since attachments to opposite ends from \(u\) and \(v\)
+would augment the matching. Hence \(2\lfloor n/2\rfloor\le2t\), as
+required. Place the pairs of names transposed by the involution on
+distinct matching edges of the complement, and place its fixed points on
+the remaining vertices. Every forbidden transposed pair occupies a
+nonedge. Injectivity takes care of the fixed points.
+
+\paragraph{Finite checks.}
+The accompanying Python program evaluates the rational clique bounds,
+enumerates small slot matroids and conditioned exchanges, and checks
+residual feasibility by integral flow. It also checks the finite
+examples, including the constant-involution assertion on all labeled
+graphs through six vertices satisfying the degree hypothesis. The proofs
+for arbitrary order and degree are the arguments above.
+
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the problem,
+directed the proof strategy, and take responsibility for the content of
+the paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\bibitem{BFPS} R. Bissacot, R. Fern\'andez, A. Procacci and B. Scoppola,
+\href{https://doi.org/10.1017/S0963548311000253}{An improvement of the
+Lov\'asz local lemma via cluster expansion}, \emph{Combin. Probab. Comput.}
+\textbf{20} (2011), no.~5, 709--719.
+\bibitem{CP} M. Coulson and G. Perarnau,
+\href{https://doi.org/10.1002/rsa.20835}{Rainbow matchings in Dirac bipartite
+graphs}, \emph{Random Structures Algorithms} \textbf{55} (2019), no.~2, 271--289.
+\bibitem{Dirac} G. A. Dirac,
+\href{https://doi.org/10.1112/plms/s3-2.1.69}{Some theorems on abstract graphs},
+\emph{Proc. London Math. Soc.} (3) \textbf{2} (1952), no.~1, 69--81.
+\bibitem{DP} Z. Dvo\v r\'ak and L. Postle,
+\href{https://doi.org/10.1016/j.jctb.2017.09.001}{Correspondence coloring and
+its application to list-coloring planar graphs without cycles of lengths 4
+to 8}, \emph{J. Combin. Theory Ser.~B} \textbf{129} (2018), 38--54.
+\bibitem{HV} N. J. A. Harvey and J. Vondr\'ak, Short proofs for
+generalizations of the Lov\'asz Local Lemma: Shearer's condition and cluster
+expansion, \href{https://arxiv.org/abs/1711.06797}{arXiv:1711.06797} (2017).
+\bibitem{KKX} H. A. Kierstead, A. Kostochka and Z. Xiang, An introduction
+to equitable DP coloring of graphs,
+\href{https://arxiv.org/abs/2605.17783v1}{arXiv:2605.17783v1} (2026).
+\bibitem{Rado} R. Rado,
+\href{https://doi.org/10.1093/qmath/os-13.1.83}{A theorem on independence
+relations}, \emph{Quart. J. Math. Oxford Ser.} \textbf{13} (1942), no.~1, 83--89.
+\end{thebibliography}
+\end{document}

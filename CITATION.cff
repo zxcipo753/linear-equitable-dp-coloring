@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript using the preferred citation below."
+type: software
+title: "Linear bounds for equitable and strongly equitable DP-coloring"
+version: "1.0.0"
+date-released: "2026-12-09"
+authors:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+license: MIT
+keywords:
+  - correspondence coloring
+  - equitable coloring
+  - independent transversals
+  - probabilistic combinatorics
+preferred-citation:
+  type: unpublished
+  title: "Linear bounds for equitable and strongly equitable DP-coloring"
+  authors:
+    - given-names: Qian
+      family-names: Peng
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+  year: 2026
+  date-released: "2026-12-09"
+  version: "1.0.0"
+  filename: "linear_equitable_dp_coloring.pdf"
+  license: MIT
