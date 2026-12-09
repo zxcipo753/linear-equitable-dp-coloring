@@ -585,11 +585,27 @@ examples, including the constant-involution assertion on all labeled
 graphs through six vertices satisfying the degree hypothesis. The proofs
 for arbitrary order and degree are the arguments above.
 
+\paragraph{Lean~4 formalization.}
+The accompanying \texttt{lean/} bundle formalizes Theorems~\ref{th:general},
+\ref{th:plain}, and~\ref{th:barrier} in full in Lean~4 (\texttt{v4.35.0} over
+Mathlib; 22 source files, 9{,}665 lines) with zero \texttt{sorry}, zero custom
+axioms, and zero \texttt{native\_decide} or unsafe overrides. All main
+statements are phrased directly on Mathlib's \texttt{SimpleGraph} in
+\texttt{LinearDP/SpecGate.lean} and matched definitionally (\texttt{rfl}) to
+the proved theorems in \texttt{LinearDP/MainTheorem.lean}, depending only on
+\texttt{[propext, Classical.choice, Quot.sound]}. The audit script
+\texttt{lean/check\_lean.py} checks a zero-warning \texttt{lake --wfail build},
+replays the closed proof export through \texttt{leanchecker} (both
+\texttt{--fresh} and \texttt{--from-export}) and
+\texttt{leanchecker-paranoid}, and independently type-checks all 14{,}056
+exported declarations in the Rust kernel \texttt{nanoda\_bin} with zero errors.
+
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the problem,
-directed the proof strategy, and take responsibility for the content of
-the paper. AI assistants (Codex and Antigravity) contributed to proof
-exploration, verification scripting, and manuscript drafting.
+directed the proof strategy, and take responsibility for the content of the
+paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, Lean~4 formalization, and manuscript
+drafting.
 
 \begin{thebibliography}{9}
 \bibitem{BFPS} R. Bissacot, R. Fern\'andez, A. Procacci and B. Scoppola,
